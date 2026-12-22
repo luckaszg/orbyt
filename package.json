@@ -1,0 +1,17 @@
+{
+  "name": "orbyt",
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter web dev",
+    "build": "bun run --filter web build",
+    "start": "bun run --filter web start",
+    "lint": "bun run --filter web lint",
+    "worker": "bun run --filter worker start",
+    "worker:once": "bun run --filter worker once"
+  }
+}
