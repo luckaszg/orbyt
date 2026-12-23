@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
-import { AppHeader } from "@/components/layout/app-header"
-import { MobileNav } from "@/components/layout/mobile-nav"
 import { Providers } from "@/components/providers"
 
 import "./globals.css"
@@ -40,14 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <Providers>
-          <AppHeader />
-          {/* Bottom padding keeps content clear of the mobile tab bar. */}
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-28 sm:px-6 sm:pt-10 sm:pb-12">
-            {children}
-          </main>
-          <MobileNav />
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

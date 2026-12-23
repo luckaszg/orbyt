@@ -6,16 +6,21 @@ import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useOrbyt } from "@/lib/store"
 import { SUGGESTED_TOPICS } from "@/lib/suggested-topics"
-import { MAX_TOPIC_LENGTH, useOrbyt } from "@/lib/store"
+import { MAX_TOPIC_LENGTH } from "@/lib/topic-name"
 
 export function TopicForm() {
   const { topics, addTopic } = useOrbyt()
   const [value, setValue] = useState("")
   const [error, setError] = useState<string>()
+  const [busy, setBusy] = useState(false)
 
-  function submit(name: string) {
-    const result = addTopic(name)
+  async function submit(name: string) {
+    if (busy) return
+    setBusy(true)
+    const result = await addTopic(name)
+    setBusy(false)
     if (!result.ok) {
       setError(result.error)
       return
@@ -63,7 +68,7 @@ export function TopicForm() {
             </p>
           )}
         </div>
-        <Button type="submit" size="lg" className="h-10 px-4">
+        <Button type="submit" size="lg" disabled={busy} className="h-10 px-4">
           <PlusIcon /> Follow
         </Button>
       </form>
@@ -79,6 +84,7 @@ export function TopicForm() {
                 variant="outline"
                 size="sm"
                 className="rounded-full"
+                disabled={busy}
                 onClick={() => submit(s)}
               >
                 <PlusIcon /> {s}

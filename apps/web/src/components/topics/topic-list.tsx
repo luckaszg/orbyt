@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { useOrbyt } from "@/lib/store"
 
 export function TopicList() {
-  const { topics, news, decisions, removeTopic, restoreTopic } = useOrbyt()
+  const { topics, today, decisions, removeTopic, restoreTopic } = useOrbyt()
 
   if (topics.length === 0) {
     return (
@@ -21,7 +21,7 @@ export function TopicList() {
   return (
     <ul className="divide-y rounded-xl border">
       {topics.map((topic) => {
-        const items = news.filter((n) => n.topicId === topic.id)
+        const items = today.filter((n) => n.topicId === topic.id)
         const left = items.filter((n) => !decisions[n.id]).length
         const saved = items.filter((n) => decisions[n.id] === "accepted").length
 
@@ -39,7 +39,7 @@ export function TopicList() {
               aria-label={`Stop following ${topic.name}`}
               className="text-muted-foreground hover:text-destructive"
               onClick={() => {
-                removeTopic(topic.id)
+                removeTopic(topic)
                 toast(`Unfollowed "${topic.name}"`, {
                   action: { label: "Undo", onClick: () => restoreTopic(topic) },
                 })

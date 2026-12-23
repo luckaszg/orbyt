@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { OrbitIcon } from "lucide-react"
 import { cn } from "cn"
 
+import { LockButton } from "@/components/lock/lock-button"
 import { useOrbyt } from "@/lib/store"
 
 import { NAV_ITEMS, isActive } from "./nav-items"
@@ -51,8 +52,9 @@ export function AppHeader() {
           })}
         </nav>
 
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
+          <LockButton />
         </div>
       </div>
     </header>

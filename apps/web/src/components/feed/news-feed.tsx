@@ -17,7 +17,7 @@ import { SwipeCard } from "./swipe-card"
 const STACK_SIZE = 3
 
 export function NewsFeed() {
-  const { topics, news, pending, decisions, topicById, decide, undo, lastDecidedId } = useOrbyt()
+  const { topics, today, pending, decisions, topicById, decide, undo, lastDecidedId } = useOrbyt()
   const [filter, setFilter] = useState(ALL_TOPICS)
   // Tells the card that is leaving which way to fly out.
   const [exitDirection, setExitDirection] = useState<Decision>()
@@ -27,8 +27,8 @@ export function NewsFeed() {
   const visible = activeFilter === ALL_TOPICS ? pending : pending.filter((n) => n.topicId === activeFilter)
   const current = visible[0]
 
-  const saved = news.filter((n) => decisions[n.id] === "accepted").length
-  const skipped = news.filter((n) => decisions[n.id] === "skipped").length
+  const saved = today.filter((n) => decisions[n.id] === "accepted").length
+  const skipped = today.filter((n) => decisions[n.id] === "skipped").length
 
   const handleUndo = useCallback(
     (id: string | undefined = lastDecidedId) => {
