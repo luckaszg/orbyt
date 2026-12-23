@@ -1,6 +1,16 @@
 # @orbyt/db
 
-Shared database schema and types, used by both `apps/web` and `apps/worker`.
+Postgres schema, connection and shared types, used by `apps/web` and `apps/worker`.
 
-Not implemented yet. The UI's data contract (`Topic`, `NewsItem`, `Decision`) lives in
-`apps/web/src/lib/types.ts` for now and can move here.
+- `src/schema.ts`: tables (Drizzle).
+- `src/types.ts`: the domain types the UI and the worker use.
+- `migrations/`: generated SQL. Commit it, don't edit it by hand.
+
+After changing the schema, run from the repo root:
+
+```bash
+bun run db:generate   # write a migration
+bun run db:migrate    # apply it
+```
+
+Needs `DATABASE_URL` in `packages/db/.env`.

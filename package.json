@@ -12,6 +12,9 @@
     "start": "bun run --filter web start",
     "lint": "bun run --filter web lint",
     "worker": "bun run --filter worker start",
-    "worker:once": "bun run --filter worker once"
+    "worker:once": "bun run --filter worker once",
+    "db:up": "docker compose up -d --wait",
+    "db:generate": "bun run --filter @orbyt/db generate",
+    "db:migrate": "bun run --filter @orbyt/db migrate"
   }
 }
