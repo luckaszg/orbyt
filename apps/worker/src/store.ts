@@ -1,7 +1,7 @@
-import { rename } from "node:fs/promises"
-import { join } from "node:path"
+import { db, schema, type NewsItem, type Topic } from "@orbyt/db"
+import { isNotNull } from "drizzle-orm"
 
-import type { NewsItem, Topic } from "../../web/src/lib/types.ts"
+const { newsItem, topic } = schema
 
 export type Store = {
   getTopics: () => Promise<Topic[]>
@@ -9,22 +9,17 @@ export type Store = {
   addNews: (items: NewsItem[]) => Promise<number>
 }
 
-/** JSON files in `dir`. TODO(backend): replace with Postgres once `@orbyt/db` exists. */
-export function createFileStore(dir = join(import.meta.dir, "../data")): Store {
-  const newsPath = join(dir, "news.json")
-  return {
-    getTopics: () => Bun.file(join(dir, "topics.json")).json(),
-    async addNews(items) {
-      const file = Bun.file(newsPath)
-      const existing: NewsItem[] = (await file.exists()) ? await file.json() : []
-      const known = new Set(existing.map((n) => n.id))
-      const fresh = items.filter((n) => !known.has(n.id))
-      if (fresh.length > 0) {
-        // Write then rename, so a crash mid-write can't corrupt the stored news.
-        await Bun.write(`${newsPath}.tmp`, JSON.stringify([...existing, ...fresh], null, 2))
-        await rename(`${newsPath}.tmp`, newsPath)
-      }
-      return fresh.length
-    },
-  }
+export const dbStore: Store = {
+  async getTopics() {
+    return db.select({ id: topic.id, name: topic.name }).from(topic).where(isNotNull(topic.followedAt))
+  },
+  async addNews(items) {
+    if (items.length === 0) return 0
+    const added = await db
+      .insert(newsItem)
+      .values(items.map((n) => ({ ...n, publishedAt: new Date(n.publishedAt) })))
+      .onConflictDoNothing()
+      .returning({ id: newsItem.id })
+    return added.length
+  },
 }
